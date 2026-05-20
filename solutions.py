@@ -31,3 +31,15 @@ def count_single_letters(text):
             result += 1
 
     return result
+
+def jumping_number(number):
+    digits = str(number)
+
+    for i in range(len(digits) - 1):
+        current_digit = int(digits[i])
+        next_digit = int(digits[i + 1])
+
+        if abs(current_digit - next_digit) != 1:
+            return "Not!!"
+
+    return "Jumping!!"

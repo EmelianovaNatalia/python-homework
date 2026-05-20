@@ -43,3 +43,28 @@ def jumping_number(number):
             return "Not!!"
 
     return "Jumping!!"
+
+def compress_images(directory):
+    result = {
+        "name": directory["name"],
+        "contents": []
+    }
+
+    for item in directory["contents"]:
+        # Если это папка
+        if "contents" in item:
+            result["contents"].append(compress_images(item))
+
+        # Если это jpg-файл
+        elif item["name"].endswith(".jpg"):
+            compressed_file = {
+                "name": item["name"],
+                "size": item["size"] // 2
+            }
+            result["contents"].append(compressed_file)
+
+        # Остальные файлы
+        else:
+            result["contents"].append(item.copy())
+
+    return result

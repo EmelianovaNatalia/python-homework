@@ -68,3 +68,25 @@ def compress_images(directory):
             result["contents"].append(item.copy())
 
     return result
+
+class Menu:
+    def __init__(self, items):
+        self.items = items
+        self.index = 0
+
+    def to_the_right(self):
+        self.index = (self.index + 1) % len(self.items)
+
+    def to_the_left(self):
+        self.index = (self.index - 1) % len(self.items)
+
+    def display(self):
+        result = []
+
+        for i in range(len(self.items)):
+            if i == self.index:
+                result.append(f"[{self.items[i]}]")
+            else:
+                result.append(str(self.items[i]))
+
+        return ", ".join(result)
